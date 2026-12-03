@@ -8,6 +8,15 @@
 
 <style>
 
+:root {
+  --color1: #FFFFFF;
+  --color2: #FFFFFF;
+  --color3: #AAAAAA;
+  --color4: #666666;
+  --font1: system-ui;
+  --font2: sans-serif;
+}
+
 * {
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
@@ -18,8 +27,8 @@ html, body {
   padding: 0;
   width: 100%;
   background: transparent;
-  color: white;
-  font-family: system-ui, sans-serif;
+  color: var(--color1);
+  font-family: var(--font1), var(--font2);
 }
 
 body {
@@ -49,6 +58,11 @@ button:disabled {
 .title {
   font-size: 24px;
   font-weight: 750;
+  color: var(--color1);
+  background: linear-gradient(90deg, var(--color1) 0%, var(--color2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .header-right {
@@ -66,6 +80,11 @@ button:disabled {
   border-radius: 15px;
   font-size: 14px;
   font-weight: 700;
+  color: var(--color1);
+  background: linear-gradient(90deg, var(--color1) 0%, var(--color2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .refresh {
@@ -84,10 +103,19 @@ button:disabled {
   text-align: center;
   font-size: 21px;
   font-weight: 750;
+  color: var(--color1);
+  background: linear-gradient(90deg, var(--color1) 0%, var(--color2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .subtitle {
-  color: #999;
+  color: var(--color3);
+  background: linear-gradient(90deg, var(--color3) 0%, var(--color4) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   font-size: 12px;
   text-align: center;
   margin-top: 5px;
@@ -163,7 +191,11 @@ button:disabled {
 
 .spin-description {
   text-align: center;
-  color: #888;
+  color: var(--color3);
+  background: linear-gradient(90deg, var(--color3) 0%, var(--color4) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   font-size: 11px;
   margin: 10px 0 22px;
 }
@@ -178,7 +210,11 @@ button:disabled {
 .odds-title {
   text-align: center;
   font-size: 12px;
-  color: #aaa;
+  color: var(--color3);
+  background: linear-gradient(90deg, var(--color3) 0%, var(--color4) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   font-weight: 650;
   margin-bottom: 14px;
 }
@@ -189,7 +225,11 @@ button:disabled {
   gap: 10px;
   margin-bottom: 9px;
   font-size: 11px;
-  color: #aaa;
+  color: var(--color3);
+  background: linear-gradient(90deg, var(--color3) 0%, var(--color4) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .odds-name {
@@ -207,7 +247,7 @@ button:disabled {
 .odds-fill {
   height: 100%;
   border-radius: 10px;
-  background: white;
+  background: var(--color1);
 }
 
 .odds-value {
@@ -240,7 +280,7 @@ button:disabled {
   max-width: 320px;
   padding: 24px;
   border-radius: 25px;
-  background: rgba(35,35,35,.98);
+  background: rgba(35,35,35,.75);
   border: 1px solid rgba(255,255,255,.15);
   text-align: center;
 }
@@ -263,16 +303,29 @@ button:disabled {
 .popup-title {
   font-weight: 750;
   font-size: 21px;
+  color: var(--color1);
+  background: linear-gradient(90deg, var(--color1) 0%, var(--color2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .popup-name {
-  color: #ddd;
+  color: var(--color1);
+  background: linear-gradient(90deg, var(--color1) 0%, var(--color2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   font-size: 15px;
   margin-top: 7px;
 }
 
 .popup-description {
-  color: #999;
+  color: var(--color3);
+  background: linear-gradient(90deg, var(--color3) 0%, var(--color4) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   font-size: 12px;
   margin: 10px 0 22px;
 }
@@ -291,7 +344,11 @@ button:disabled {
 .status {
   text-align: center;
   font-size: 12px;
-  color: #999;
+  color: var(--color3);
+  background: linear-gradient(90deg, var(--color3) 0%, var(--color4) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   padding: 14px 0;
 }
 
@@ -405,6 +462,96 @@ button:disabled {
 </div>
 
 <script>
+
+const genericFonts = [
+  "serif",
+  "sans-serif",
+  "monospace",
+  "cursive",
+  "fantasy",
+  "system-ui",
+  "ui-serif",
+  "ui-sans-serif",
+  "ui-monospace",
+  "ui-rounded",
+  "emoji",
+  "math",
+  "fangsong"
+];
+
+function getHexColor(value, fallback) {
+  if (!value) return fallback;
+  value = value.trim().replace(/^#/, "");
+  if (/^[0-9a-fA-F]{3}$/.test(value)) {
+    value = value.split("").map(c => c + c).join("");
+  }
+  if (/^[0-9a-fA-F]{6}$/.test(value)) {
+    return "#" + value.toUpperCase();
+  }
+  return fallback;
+}
+
+function parseRawFont(value, fallback) {
+  if (!value) return fallback;
+  try {
+    value = decodeURIComponent(value.trim());
+  } catch (e) {
+    return fallback;
+  }
+  if (!value || /[;{}<>]/.test(value)) {
+    return fallback;
+  }
+  return value;
+}
+
+function formatCssFont(rawFont) {
+  if (genericFonts.includes(rawFont.toLowerCase())) {
+    return rawFont;
+  }
+  return '"' + rawFont.replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"';
+}
+
+function loadGoogleFontIfNeeded(rawFont) {
+  if (!rawFont || genericFonts.includes(rawFont.toLowerCase())) return;
+  const systemFonts = ["arial", "segoe ui", "helvetica", "times new roman", "verdana", "georgia", "courier new"];
+  if (systemFonts.includes(rawFont.toLowerCase())) return;
+
+  const fontId = "gfont-" + rawFont.toLowerCase().replace(/\s+/g, "-");
+  if (!document.getElementById(fontId)) {
+    const link = document.createElement("link");
+    link.id = fontId;
+    link.rel = "stylesheet";
+    link.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(rawFont)}:wght@400;600;700&display=swap`;
+    document.head.appendChild(link);
+  }
+}
+
+function applyURLCustomization() {
+  const parts = window.location.hash.replace(/^#/, "").split("/");
+  const rawFont1 = parseRawFont(parts[4], "system-ui");
+  const rawFont2 = parseRawFont(parts[5], "sans-serif");
+
+  loadGoogleFontIfNeeded(rawFont1);
+  loadGoogleFontIfNeeded(rawFont2);
+
+  const color1 = getHexColor(parts[0], "#FFFFFF");
+  const color2 = getHexColor(parts[1], "#FFFFFF");
+  const color3 = getHexColor(parts[2], "#AAAAAA");
+  const color4 = getHexColor(parts[3], "#666666");
+  const font1 = formatCssFont(rawFont1);
+  const font2 = formatCssFont(rawFont2);
+
+  const root = document.documentElement;
+  root.style.setProperty("--color1", color1);
+  root.style.setProperty("--color2", color2);
+  root.style.setProperty("--color3", color3);
+  root.style.setProperty("--color4", color4);
+  root.style.setProperty("--font1", font1);
+  root.style.setProperty("--font2", font2);
+}
+
+applyURLCustomization();
+window.addEventListener("hashchange", applyURLCustomization);
 
 const REWARDS_API =
   "https://script.google.com/macros/s/AKfycbz3gsUYmMHN_nswFmOhVGaCyhRfpWTjaaHu39UfmKPqCsMGcAVDQDqKVlGkGVJjpuBJ/exec";
